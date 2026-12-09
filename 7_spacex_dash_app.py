@@ -1,4 +1,6 @@
 # Import required libraries
+from pathlib import Path
+
 import pandas as pd
 import dash
 from dash import html
@@ -6,8 +8,8 @@ from dash import dcc
 from dash.dependencies import Input, Output
 import plotly.express as px
 
-# Read the airline data into pandas dataframe
-spacex_df = pd.read_csv("spacex_launch_dash.csv")
+# Read the SpaceX launch data into a pandas dataframe
+spacex_df = pd.read_csv(Path(__file__).parent / "data" / "spacex_launch_dash.csv")
 max_payload = spacex_df['Payload Mass (kg)'].max()
 min_payload = spacex_df['Payload Mass (kg)'].min()
 
@@ -64,14 +66,16 @@ def get_pie_chart(entered_site):
     filtered_df = spacex_df
     if entered_site == 'ALL':
         fig = px.pie(filtered_df, values='class',
-        names='LaunchSite',
+        names='Launch Site',
         title='Total Success Launches By Site')
         return fig
     else:
-        filtered_df = spacex_df[spacex_df['LaunchSite'] == entered_site]
-        filtered_df = filtered_df.groupby(['LaunchSite', 'class']).size().reset_index(name='class count')
+        filtered_df = spacex_df[spacex_df['Launch Site'] == entered_site]
+        filtered_df = filtered_df.groupby(['Launch Site', 'class']).size().reset_index(name='class count')
+        filtered_df['outcome'] = filtered_df['class'].map({0: 'Failure', 1: 'Success'})
         fig = px.pie(filtered_df, values='class count',
-        names='class',
+        names='outcome', color='outcome',
+        color_discrete_map={'Success': '#1E8449', 'Failure': '#C0392B'},
         title=f'Total Success Launches for site {entered_site}')
         return fig
 
@@ -92,8 +96,7 @@ def get_scatter_chart(entered_site, payload_range):
                         title='Correlation between Payload and Success for all Sites')
         return fig
     else:
-        filtered_df = filtered_df[filtered_df['LaunchSite'] == entered_site]
-        filtered_df = filtered_df[mask]
+        filtered_df = filtered_df[mask & (filtered_df['Launch Site'] == entered_site)]
         fig = px.scatter(filtered_df, x='Payload Mass (kg)', y='class',
                         color='Booster Version Category',
                         title=f'Correlation between Payload and Success for site {entered_site}')
@@ -102,4 +105,4 @@ def get_scatter_chart(entered_site, payload_range):
 
 # Run the app
 if __name__ == '__main__':
-    app.run()
+    app.run(host='0.0.0.0', port=8050)

@@ -1,0 +1,88 @@
+/* 16:9 slides, printed one per PDF page. Navy + one blue accent; IBM Plex. */
+@page { size: 1280px 720px; margin: 0; }
+:root { --navy: #0F1E3D; --ink: #1B2430; --muted: #4A5565; --blue: #1B55C7; --line: #D3DAE3; --tint: #EEF3FB; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #888; }
+body { font: 19px/1.45 "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); }
+.slide { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #fff; margin: 0 auto 24px;
+  display: flex; flex-direction: column; page-break-after: always; break-after: page; }
+@media print { html, body { background: #fff; } .slide { margin: 0; } }
+header { padding: 34px 64px 0; }
+header h2 { margin: 0; font-size: 34px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+header h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; background: var(--blue); }
+.body { flex: 1; min-height: 0; padding: 18px 64px 52px; display: flex; flex-direction: column; gap: 14px; }
+footer { position: absolute; left: 64px; right: 64px; bottom: 16px; display: flex; justify-content: space-between;
+  font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+h3 { margin: 0 0 8px; font-size: 21px; color: var(--blue); font-weight: 600; }
+ul { margin: 0; padding-left: 22px; } li + li { margin-top: 7px; } li::marker { color: var(--blue); }
+code { font: 0.86em "IBM Plex Mono", monospace; background: var(--tint); padding: 1px 5px; border-radius: 3px; }
+small { font-size: 0.78em; color: var(--muted); }
+a.gh { color: var(--blue); font-family: "IBM Plex Mono", monospace; font-size: 0.85em; }
+.indent { padding-left: 20px; display: inline-block; color: var(--muted); }
+.cols ul { columns: 2; column-gap: 64px; font-size: 24px; } .cols li { break-inside: avoid; }
+
+/* cover + dividers */
+.cover, .divider { background: var(--navy); color: #fff; }
+.cover .body, .divider .body { justify-content: center; padding: 0 96px; }
+.cover .body::before, .divider .body::before { content: ""; position: absolute; right: -120px; top: -120px; width: 520px; height: 520px;
+  border-radius: 50%; border: 2px solid rgba(255,255,255,.08); box-shadow: 0 0 0 60px rgba(255,255,255,.03), 0 0 0 140px rgba(255,255,255,.02); }
+.kicker { margin: 0; font-size: 16px; letter-spacing: .04em; color: #9DB4D8; }
+.cover h1 { margin: 18px 0 0; font-size: 62px; line-height: 1.08; font-weight: 700; max-width: 900px; }
+.lede { margin: 22px 0 0; font-size: 24px; color: #C9D6EE; max-width: 820px; }
+.byline { margin: 56px 0 0; font-size: 22px; font-weight: 600; } .byline span { font-weight: 400; color: #9DB4D8; font-size: 18px; }
+.divider footer { color: #9DB4D8; border-color: rgba(255,255,255,.15); }
+.sec-num { margin: 0; color: #9DB4D8; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; }
+.divider h1 { margin: 10px 0 0; font-size: 56px; font-weight: 700; }
+
+/* layouts */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.two.wide-left { grid-template-columns: 1.35fr 1fr; align-items: center; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.stat { padding: 18px 20px; background: var(--tint); border-radius: 8px; }
+.stat b { display: block; font-size: 44px; line-height: 1.1; color: var(--blue); } .stat span { font-size: 16px; color: var(--muted); }
+.card { padding: 18px 20px; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 6px; font-size: 16.5px; }
+.card p { margin: 0; }
+ul.cols2 { columns: 2; column-gap: 48px; font-size: 17px; } ul.cols2 li { break-inside: avoid; }
+ul.files { list-style: none; padding: 0; } ul.files li + li { margin-top: 4px; }
+
+/* flow chart */
+.flow { display: flex; align-items: stretch; gap: 6px; margin: 6px 0 10px; }
+.step { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 8px;
+  background: var(--tint); border: 1px solid #C6D4EE; border-radius: 6px; font-size: 14.5px; font-weight: 500; line-height: 1.3; }
+.arrow { align-self: center; color: var(--blue); font-weight: 700; }
+
+/* figures */
+.fig { min-height: 0; display: flex; justify-content: center; }
+.fig img { max-width: 100%; max-height: 380px; object-fit: contain; }
+.fig.wide img { max-height: 400px; border: 1px solid var(--line); }
+.fig.mid img { max-height: 400px; }
+.chart .body { gap: 10px; } .chart ul { font-size: 17.5px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair img { width: 100%; height: 300px; object-fit: cover; object-position: center; border: 1px solid var(--line); border-radius: 4px; }
+
+/* tables */
+table { border-collapse: collapse; }
+table.plain { width: 100%; font-size: 16.5px; }
+table.plain th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--navy); padding: 6px 10px; }
+table.plain td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.compact { font-size: 16px; }
+.explain { margin: 0; font-size: 17.5px; padding: 10px 14px; background: var(--tint); border-radius: 6px; }
+
+/* SQL slides */
+.sql .body { gap: 12px; }
+.sql pre { margin: 0; padding: 12px 16px; background: var(--navy); color: #E6EDF8; border-radius: 6px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+.sql code { background: none; padding: 0; font-size: inherit; color: inherit; }
+table.result { margin-top: 12px; font: 14px "IBM Plex Mono", monospace; }
+table.result th { background: var(--tint); color: var(--navy); text-align: left; padding: 5px 12px; border-bottom: 2px solid var(--blue); font-weight: 500; }
+table.result td { padding: 4px 12px; border-bottom: 1px solid var(--line); }
+.more { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+/* fill the frame: content centred vertically, slightly larger type */
+body { font-size: 21px; }
+.slide:not(.cover):not(.divider) .body { justify-content: center; }
+.chart ul, .explain { font-size: 18.5px; }
+.card { font-size: 17.5px; }
+.answer { display: inline-flex; flex-direction: column; margin-top: 12px; padding: 16px 28px; background: var(--tint); border-left: 0; border-radius: 8px; }
+.answer span { font: 15px "IBM Plex Mono", monospace; color: var(--muted); }
+.answer b { font-size: 54px; line-height: 1.1; color: var(--blue); }
+.pair.contain img { height: auto; object-fit: contain; }
